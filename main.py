@@ -50,12 +50,12 @@ def ev(b,t):
   p=b[i]
   if p=='.':f.extend([0,0,0,0])
   else:
-   io=(p.lower()==t);ik=p.isupper()
+   io=p.lower()==t;ik=p.isupper()
    it=(0 if io else 2)+(1 if ik else 0)
    x=[0,0,0,0];x[it]=1;f.extend(x)
-   val=300 if ik else 100;mat+=val if io else -val
+   v=300 if ik else 100;mat+=v if io else -v
  h=[max(0.0,min(1.0,b1[j]+sum(W1[j][k]*f[k] for k in range(128))/sc)) for j in range(6)]
- return int(mat + (b2+sum(W2[j]*h[j] for j in range(6)))*sc*2.0)
+ return int(mat+(b2+sum(W2[j]*h[j] for j in range(6)))*sc*2.0)
 N=0
 def ab(b,t,d,a,bt):
  global N;N+=1
@@ -71,9 +71,10 @@ def ab(b,t,d,a,bt):
  return best
 def choose(b_str,legal):
  global N;N=0;t=b_str[idx(legal[0][:2])].lower();bm=legal[0]
+ ls=sorted(legal,key=len,reverse=True)
  for d in range(1,15):
   cb=-2e9;tm=bm
-  for m in sorted(legal,key=len,reverse=True):
+  for m in ls:
    s=-ab(apply(b_str,m),'w' if t=='b' else 'b',d-1,-2e9,-cb)
    if s>cb:cb=s;tm=m
   bm=tm
